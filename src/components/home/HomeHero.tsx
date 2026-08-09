@@ -13,21 +13,52 @@ export function HomeHero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [muted, setMuted] = useState(true);
   const [isDesktop, setIsDesktop] = useState(false);
+  /** Held back until the browser is idle so the poster wins the first paint. */
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoVisible, setVideoVisible] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia("(min-width: 768px)");
-    const update = () => setIsDesktop(query.matches);
+    const saveData =
+      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
+      true;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const update = () => setIsDesktop(query.matches && !saveData && !reduceMotion);
     update();
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
 
-  const showVideo = isDesktop && VIDEO_SRC !== "";
+  useEffect(() => {
+    if (!isDesktop) return;
+    const start = () => setVideoReady(true);
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number })
+      .requestIdleCallback;
+    if (idle) {
+      idle(start);
+      return;
+    }
+    const timer = window.setTimeout(start, 1200);
+    return () => window.clearTimeout(timer);
+  }, [isDesktop]);
+
+  const showVideo = isDesktop && videoReady && VIDEO_SRC !== "";
 
   return (
     <section className="relative isolate flex min-h-screen items-end overflow-hidden bg-navy">
       <div className="absolute inset-0">
-        {showVideo ? (
+        {/* Poster is the LCP element: always present, always eager. */}
+        <img
+          src={media.heroPoster}
+          alt="The Haram in Makkah at first light"
+          width={1280}
+          height={1600}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+        {showVideo && (
           <video
             ref={videoRef}
             src={VIDEO_SRC}
@@ -36,15 +67,12 @@ export function HomeHero() {
             loop
             muted={muted}
             playsInline
-            preload="metadata"
+            preload="auto"
+            onPlaying={() => setVideoVisible(true)}
             aria-label="Looping footage of the Haram in Makkah"
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <img
-            src={media.heroPoster}
-            alt="The Haram in Makkah"
-            className="h-full w-full object-cover"
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+              videoVisible ? "opacity-100" : "opacity-0"
+            }`}
           />
         )}
       </div>
