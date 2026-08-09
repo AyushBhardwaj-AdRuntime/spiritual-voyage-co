@@ -3,11 +3,15 @@ import { Check } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 
+import { CurrencyNote } from "@/components/site/CurrencyToggle";
 import { PageHero } from "@/components/site/PageHero";
 import { media } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
+import { SecurityNote } from "@/components/site/SecurityNote";
 import { packages, type TourPackage } from "@/data/packages";
 import { site } from "@/data/site";
+import { usePrice } from "@/lib/currency";
+
 
 const searchSchema = z.object({
   package: z.string().optional(),
@@ -241,9 +245,10 @@ function BookingPage() {
                 </div>
                 <div className="flex justify-between gap-4 border-t border-border pt-3">
                   <dt className="text-muted-foreground">From</dt>
-                  <dd className="text-right font-serif text-xl">{selected.fromPrice}</dd>
+                  <dd className="text-right font-serif text-xl">{price}</dd>
                 </div>
               </dl>
+              <CurrencyNote className="mt-4" />
               <Link
                 to="/packages/$slug"
                 params={{ slug: selected.slug }}
@@ -252,7 +257,24 @@ function BookingPage() {
                 Read full details
               </Link>
             </div>
+            <SecurityNote className="mt-6" />
+            <div className="mt-6 border border-border bg-card p-6 text-xs leading-relaxed text-muted-foreground">
+              By continuing you agree to our{" "}
+              <Link to="/terms" className="link-quiet text-foreground">
+                Terms &amp; Conditions
+              </Link>
+              ,{" "}
+              <Link to="/privacy" className="link-quiet text-foreground">
+                Privacy Policy
+              </Link>{" "}
+              and{" "}
+              <Link to="/refund-policy" className="link-quiet text-foreground">
+                Refund &amp; Cancellation Policy
+              </Link>
+              .
+            </div>
           </aside>
+
         </div>
       </section>
     </>
