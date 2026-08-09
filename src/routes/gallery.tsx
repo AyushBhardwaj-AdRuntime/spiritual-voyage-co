@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
 import { PageHero } from "@/components/site/PageHero";
+import { GalleryGridSkeleton } from "@/components/site/Skeletons";
 import { media } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -26,6 +27,11 @@ export const Route = createFileRoute("/gallery")({
     ],
     links: [{ rel: "canonical", href: "/gallery" }],
   }),
+  pendingComponent: () => (
+    <div className="mx-auto max-w-7xl px-6 py-40 lg:px-10">
+      <GalleryGridSkeleton />
+    </div>
+  ),
   component: GalleryPage,
 });
 
