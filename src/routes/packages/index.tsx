@@ -29,9 +29,31 @@ export const Route = createFileRoute("/packages/")({
       { property: "og:url", content: "/packages" },
     ],
     links: [{ rel: "canonical", href: "/packages" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: `Umrah packages — ${site.name}`,
+          itemListElement: packages.map((pkg, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: pkg.name,
+            url: `/packages/${pkg.slug}`,
+          })),
+        }),
+      },
+    ],
   }),
+  pendingComponent: () => (
+    <div className="mx-auto max-w-7xl px-6 py-40 lg:px-10">
+      <PackageGridSkeleton />
+    </div>
+  ),
   component: PackagesPage,
 });
+
 
 function PackagesPage() {
   return (
