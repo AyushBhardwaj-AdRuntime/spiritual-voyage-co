@@ -1,11 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { CurrencyNote } from "@/components/site/CurrencyToggle";
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
 import { media, photoAt } from "@/data/media";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
+import { PackageGridSkeleton } from "@/components/site/Skeletons";
 import { packages } from "@/data/packages";
 import { site } from "@/data/site";
+import { usePrice } from "@/lib/currency";
+
 
 export const Route = createFileRoute("/packages/")({
   head: () => ({
