@@ -3,6 +3,7 @@ import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Youtube } from
 import { useState } from "react";
 import { toast } from "sonner";
 
+import logoAsset from "@/assets/logo.jpg.asset.json";
 import { navLinks, site } from "@/data/site";
 
 export function SiteFooter() {
@@ -12,11 +13,13 @@ export function SiteFooter() {
     <footer className="bg-navy text-cream">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 py-20 lg:grid-cols-4 lg:px-10">
         <div className="lg:col-span-1">
-          {/* REPLACE: logo JPG here */}
-          <span className="font-serif text-xl tracking-[0.24em] uppercase">{site.name}</span>
-          <p className="mt-2 text-[0.6rem] tracking-[0.24em] text-gold uppercase">
-            {site.legalName}
-          </p>
+          <img
+            src={logoAsset.url}
+            alt={`${site.name} logo`}
+            className="h-28 w-auto object-contain"
+            width="112"
+            height="200"
+          />
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-cream/70">{site.mission}</p>
           <div className="mt-8 flex items-center gap-4">
             {[
