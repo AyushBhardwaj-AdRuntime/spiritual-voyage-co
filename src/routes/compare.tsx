@@ -101,31 +101,45 @@ function ComparePage() {
                     </tr>
                   ))}
 
-                  {allInclusions.map((item) => (
-                    <tr key={item}>
-                      <th
-                        scope="row"
-                        className="border-b border-border p-4 text-left text-xs leading-relaxed font-normal text-muted-foreground"
-                      >
-                        {item}
-                      </th>
-                      {packages.map((pkg) => (
-                        <td key={pkg.slug} className="border-b border-border p-4">
-                          {pkg.included.includes(item) ? (
-                            <>
-                              <Check className="size-4 text-gold" aria-hidden />
-                              <span className="sr-only">Included</span>
-                            </>
-                          ) : (
-                            <>
-                              <Minus className="size-4 text-muted-foreground/60" aria-hidden />
-                              <span className="sr-only">Not included</span>
-                            </>
-                          )}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
+                  <tr>
+                    <th scope="row" className={`border-b border-border p-4 text-left align-top ${rowLabel}`}>
+                      What's included
+                    </th>
+                    {packages.map((pkg) => (
+                      <td key={pkg.slug} className="border-b border-border p-4 align-top">
+                        <ul className="space-y-2.5">
+                          {pkg.included.map((item) => (
+                            <li key={item} className="flex gap-2.5 text-xs leading-relaxed">
+                              <Check className="mt-0.5 size-3.5 shrink-0 text-gold" aria-hidden />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <th scope="row" className={`border-b border-border p-4 text-left align-top ${rowLabel}`}>
+                      Not included
+                    </th>
+                    {packages.map((pkg) => (
+                      <td key={pkg.slug} className="border-b border-border p-4 align-top">
+                        <ul className="space-y-2.5">
+                          {pkg.notIncluded.map((item) => (
+                            <li
+                              key={item}
+                              className="flex gap-2.5 text-xs leading-relaxed text-muted-foreground"
+                            >
+                              <Minus className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </td>
+                    ))}
+                  </tr>
+
 
                   <tr>
                     <th scope="row" className="p-4" />
