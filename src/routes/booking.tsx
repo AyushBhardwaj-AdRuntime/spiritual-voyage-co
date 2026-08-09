@@ -1,0 +1,258 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Check } from "lucide-react";
+import { useState } from "react";
+import { z } from "zod";
+
+import { PageHero } from "@/components/site/PageHero";
+import { Reveal } from "@/components/site/Reveal";
+import { packages, type TourPackage } from "@/data/packages";
+import { site } from "@/data/site";
+
+const searchSchema = z.object({
+  package: z.string().optional(),
+});
+
+export const Route = createFileRoute("/booking")({
+  validateSearch: searchSchema,
+  head: () => ({
+    meta: [
+      { title: `Book a Journey — ${site.name}` },
+      {
+        name: "description",
+        content:
+          "Start your Umrah booking: choose a package, share traveller details, and we confirm availability before any payment is taken.",
+      },
+      { property: "og:title", content: `Book a Journey — ${site.name}` },
+      {
+        property: "og:description",
+        content: "Choose your package and share traveller details. We confirm before any payment.",
+      },
+      { property: "og:url", content: "/booking" },
+      { name: "robots", content: "noindex" },
+    ],
+    links: [{ rel: "canonical", href: "/booking" }],
+  }),
+  component: BookingPage,
+});
+
+const fieldClass =
+  "h-12 w-full border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-gold focus:outline-none";
+const labelClass = "text-[0.6rem] tracking-[0.22em] text-muted-foreground uppercase";
+
+function BookingPage() {
+  const search = Route.useSearch();
+  const fallback = packages[0] as TourPackage;
+  const [slug, setSlug] = useState(search.package ?? fallback.slug);
+  const [submitted, setSubmitted] = useState(false);
+  const selected: TourPackage = packages.find((p) => p.slug === slug) ?? fallback;
+
+  if (submitted) {
+    return (
+      <>
+        <PageHero
+          eyebrow="Step 3 of 3"
+          title="Your request has reached us"
+          intro="Nothing has been charged. A member of our team will confirm availability and walk you through payment personally."
+        />
+        <section className="bg-background py-24">
+          <div className="mx-auto max-w-2xl px-6 text-center lg:px-10">
+            <Reveal>
+              <span className="mx-auto inline-flex size-14 items-center justify-center border border-gold text-gold">
+                <Check className="size-6" aria-hidden />
+              </span>
+              <h2 className="mt-10 text-3xl">{selected.name}</h2>
+              <p className="mt-3 text-sm text-muted-foreground">
+                {selected.duration} · {selected.hotelProximity}
+              </p>
+              <p className="mt-8 text-base leading-relaxed text-muted-foreground">
+                {site.responsePromise} If it is easier to talk, message us on WhatsApp and mention
+                your name — we will find your request.
+              </p>
+              <div className="mt-12 flex flex-wrap justify-center gap-4">
+                <a href={site.whatsapp} target="_blank" rel="noreferrer" className="btn-gold">
+                  Message on WhatsApp
+                </a>
+                <Link to="/" className="btn-quiet text-foreground">
+                  Return home
+                </Link>
+              </div>
+              {/* Payment integration will be wired up on the backend later. */}
+            </Reveal>
+          </div>
+        </section>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Booking"
+        title="Begin your booking"
+        intro="Two short steps. No payment is taken here — we confirm availability with you first."
+        mediaLabel="Pilgrims arriving at the Haram"
+      />
+
+      <section className="bg-background py-24">
+        <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-[1fr_360px] lg:px-10">
+          <div>
+            {/* Step 1 — package */}
+            <Reveal>
+              <p className="eyebrow">Step 1 of 3</p>
+              <h2 className="mt-6 text-3xl">Choose your journey</h2>
+              <div className="mt-8 space-y-4">
+                {packages.map((pkg) => (
+                  <label
+                    key={pkg.slug}
+                    className={
+                      "flex cursor-pointer gap-4 border p-6 transition-colors " +
+                      (slug === pkg.slug ? "border-gold bg-card" : "border-border hover:border-gold/60")
+                    }
+                  >
+                    <input
+                      type="radio"
+                      name="package"
+                      value={pkg.slug}
+                      checked={slug === pkg.slug}
+                      onChange={() => setSlug(pkg.slug)}
+                      className="mt-1 size-4 accent-[var(--color-gold)]"
+                    />
+                    <span className="min-w-0">
+                      <span className="block font-serif text-xl">{pkg.name}</span>
+                      <span className="mt-1 block text-xs tracking-[0.18em] text-gold uppercase">
+                        {pkg.duration} · {pkg.type}
+                      </span>
+                      <span className="mt-3 block text-sm leading-relaxed text-muted-foreground">
+                        {pkg.shortDescription}
+                      </span>
+                      <span className="mt-4 block text-sm">
+                        From <span className="font-serif text-xl">{pkg.fromPrice}</span> per person
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </Reveal>
+
+            {/* Step 2 — travellers */}
+            <Reveal className="mt-20">
+              <p className="eyebrow">Step 2 of 3</p>
+              <h2 className="mt-6 text-3xl">Traveller details</h2>
+              <form
+                className="mt-8 grid gap-6 sm:grid-cols-2"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  setSubmitted(true);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+              >
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="lead-name" className={labelClass}>
+                    Lead traveller name
+                  </label>
+                  <input id="lead-name" required autoComplete="name" className={fieldClass} />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="lead-email" className={labelClass}>
+                    Email
+                  </label>
+                  <input
+                    id="lead-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    className={fieldClass}
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="lead-phone" className={labelClass}>
+                    Phone / WhatsApp
+                  </label>
+                  <input id="lead-phone" type="tel" required autoComplete="tel" className={fieldClass} />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="lead-country" className={labelClass}>
+                    Departing from (city, country)
+                  </label>
+                  <input id="lead-country" required className={fieldClass} />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="travellers" className={labelClass}>
+                    Number of travellers
+                  </label>
+                  <input
+                    id="travellers"
+                    type="number"
+                    min={1}
+                    max={40}
+                    defaultValue={1}
+                    className={fieldClass}
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="depart" className={labelClass}>
+                    Preferred departure month
+                  </label>
+                  <input id="depart" type="month" className={fieldClass} />
+                </div>
+                <div className="flex flex-col gap-2 sm:col-span-2">
+                  <label htmlFor="notes" className={labelClass}>
+                    Anything we should know
+                  </label>
+                  <textarea
+                    id="notes"
+                    rows={5}
+                    placeholder="Wheelchair assistance, travelling with children, room preferences…"
+                    className="w-full border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-gold focus:outline-none"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <button type="submit" className="btn-gold">
+                    Continue to payment
+                  </button>
+                  <p className="mt-4 text-xs text-muted-foreground">
+                    Nothing is charged at this step. We confirm availability first.
+                  </p>
+                </div>
+              </form>
+            </Reveal>
+          </div>
+
+          {/* Summary */}
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <div className="border border-border bg-card p-8">
+              <p className={labelClass}>Your selection</p>
+              <h2 className="mt-4 text-2xl">{selected.name}</h2>
+              <p className="mt-1 text-sm text-muted-foreground italic">{selected.tagline}</p>
+              <dl className="mt-8 space-y-3 border-t border-border pt-6 text-sm">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-muted-foreground">Duration</dt>
+                  <dd className="text-right">{selected.duration}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-muted-foreground">Hotel</dt>
+                  <dd className="text-right">{selected.hotelProximity}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-muted-foreground">Group</dt>
+                  <dd className="text-right">{selected.groupSize}</dd>
+                </div>
+                <div className="flex justify-between gap-4 border-t border-border pt-3">
+                  <dt className="text-muted-foreground">From</dt>
+                  <dd className="text-right font-serif text-xl">{selected.fromPrice}</dd>
+                </div>
+              </dl>
+              <Link
+                to="/packages/$slug"
+                params={{ slug: selected.slug }}
+                className="link-quiet mt-8 inline-block text-[0.65rem] tracking-[0.2em] uppercase"
+              >
+                Read full details
+              </Link>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </>
+  );
+}
