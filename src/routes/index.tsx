@@ -5,7 +5,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { ScrollStory } from "@/components/home/ScrollStory";
 import { Testimonials } from "@/components/home/Testimonials";
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
-import { photoAt } from "@/data/media";
+import { media, photoAt } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
 import { TrustBadges } from "@/components/site/TrustBadges";
 import { Price } from "@/lib/currency";
@@ -29,7 +29,11 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:url", content: "/" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [
+      { rel: "canonical", href: "/" },
+      // Hero still is the LCP element — fetch it with the document.
+      { rel: "preload", as: "image", href: media.heroPoster, fetchpriority: "high" },
+    ],
   }),
   component: Home,
 });
