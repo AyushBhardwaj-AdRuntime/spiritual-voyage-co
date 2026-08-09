@@ -45,7 +45,7 @@ function ComparePage() {
         title="Three journeys, side by side"
         intro="The differences between our packages are mostly about distance, pace and room comfort — never about the care you receive. Read them together and pick what suits your family."
         mediaLabel="Pilgrims at the Haram"
-        mediaSrc={media.clockTowerKaaba}
+        mediaSrc={media.kabah}
       />
 
       <section className="bg-background py-24">
