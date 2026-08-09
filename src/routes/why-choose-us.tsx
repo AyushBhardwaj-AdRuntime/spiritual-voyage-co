@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, BadgeCheck, HeartHandshake, Quote, ShieldCheck, Users } from "lucide-react";
 
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
+import { media } from "@/data/media";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { site } from "@/data/site";
@@ -65,6 +66,7 @@ function WhyChooseUsPage() {
         title="A small company that has quietly done this for a long time"
         intro={`${site.legalName} began in Fraser Town, Bengaluru, arranging journeys for neighbours. Today we take pilgrims from across the world — with the same standard of care we started with.`}
         mediaLabel="Our team at the office"
+        mediaSrc={media.kabah}
       />
 
       {/* Our story */}
@@ -93,7 +95,7 @@ function WhyChooseUsPage() {
           </Reveal>
           <Reveal delay={140}>
             {/* REPLACE: photo of your team or a past group */}
-            <MediaPlaceholder label="Our first group, 2008" aspect="aspect-[4/5]" />
+            <MediaPlaceholder label="Our first group, 2008" src={media.madinahGate} aspect="aspect-[4/5]" />
           </Reveal>
         </div>
       </section>

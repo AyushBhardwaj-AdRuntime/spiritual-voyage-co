@@ -1,17 +1,13 @@
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
+import { media } from "@/data/media";
 
 /**
- * Full-viewport hero.
- *
- * REPLACE: put your Kaaba/Haram loop at /haram-loop.mp4 (public folder) and a
- * static mobile still at /haram-still.jpg. Until then a neutral placeholder
- * stands in. Desktop plays the video; mobile shows the still (video backgrounds
- * are heavy on mobile data).
+ * Full-viewport hero. Desktop plays the looping film; mobile shows a still
+ * frame from it (video backgrounds are heavy on mobile data).
  */
-const VIDEO_SRC = ""; // e.g. "/haram-loop.mp4"
+const VIDEO_SRC = media.heroVideo;
 
 export function HomeHero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -35,6 +31,7 @@ export function HomeHero() {
           <video
             ref={videoRef}
             src={VIDEO_SRC}
+            poster={media.heroPoster}
             autoPlay
             loop
             muted={muted}
@@ -44,11 +41,10 @@ export function HomeHero() {
             className="h-full w-full object-cover"
           />
         ) : (
-          <MediaPlaceholder
-            label={isDesktop ? "Background video: the Haram at night" : "Hero still: the Kaaba"}
-            kind={isDesktop ? "video" : "image"}
-            aspect=""
-            className="h-full w-full"
+          <img
+            src={media.heroPoster}
+            alt="The Haram in Makkah"
+            className="h-full w-full object-cover"
           />
         )}
       </div>

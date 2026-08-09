@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
 import { PageHero } from "@/components/site/PageHero";
+import { media } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { site } from "@/data/site";
@@ -28,27 +29,46 @@ export const Route = createFileRoute("/gallery")({
   component: GalleryPage,
 });
 
-type Item = { label: string; category: string; kind: "image" | "video"; tall?: boolean };
+type Item = { label: string; category: string; kind: "image" | "video"; src: string; tall?: boolean };
 
-/* REPLACE: swap these entries for your own photos and video thumbnails */
+/* Client-supplied photography. Add new entries here as more photos arrive. */
 const items: Item[] = [
-  { label: "Kaaba at dawn", category: "Makkah", kind: "image", tall: true },
-  { label: "Tawaf from above", category: "Makkah", kind: "video" },
-  { label: "Haram courtyard at night", category: "Makkah", kind: "image" },
-  { label: "Zamzam coolers", category: "Makkah", kind: "image" },
-  { label: "Green dome", category: "Madinah", kind: "image", tall: true },
-  { label: "Rawdah corridor", category: "Madinah", kind: "image" },
-  { label: "Madinah at dusk", category: "Madinah", kind: "video" },
-  { label: "Quba Mosque", category: "Madinah", kind: "image" },
-  { label: "Group before departure", category: "Our Groups", kind: "image" },
-  { label: "Guide with a family", category: "Our Groups", kind: "image", tall: true },
-  { label: "Group iftar", category: "Our Groups", kind: "video" },
-  { label: "Hotel lobby, Makkah", category: "Hotels", kind: "image" },
-  { label: "Haram-view room", category: "Hotels", kind: "image" },
-  { label: "Family suite, Madinah", category: "Hotels", kind: "image", tall: true },
+  {
+    label: "Qur'ans open on the Haram courtyard at first light",
+    category: "Makkah",
+    kind: "image",
+    src: media.haramDawn,
+    tall: true,
+  },
+  {
+    label: "Sunlight through the Haram arches",
+    category: "Makkah",
+    kind: "image",
+    src: media.haramArches,
+  },
+  {
+    label: "The Ka'bah beneath the Makkah Clock Tower",
+    category: "Makkah",
+    kind: "image",
+    src: media.kabah,
+    tall: true,
+  },
+  {
+    label: "Entering Masjid an-Nabawi through the golden gate",
+    category: "Madinah",
+    kind: "image",
+    src: media.madinahGate,
+    tall: true,
+  },
+  {
+    label: "The green dome and minarets of Masjid an-Nabawi",
+    category: "Madinah",
+    kind: "image",
+    src: media.madinahDomes,
+  },
 ];
 
-const categories = ["All", "Makkah", "Madinah", "Our Groups", "Hotels"] as const;
+const categories = ["All", "Makkah", "Madinah"] as const;
 
 function GalleryPage() {
   const [category, setCategory] = useState<(typeof categories)[number]>("All");
@@ -63,6 +83,7 @@ function GalleryPage() {
         title="Moments from the journey"
         intro="Real frames from recent departures. No stock photography, no borrowed images — only what our pilgrims and guides brought home."
         mediaLabel="Panorama of Masjid al-Haram"
+        mediaSrc={media.haramDawn}
       />
 
       <section className="bg-background py-20">
@@ -98,6 +119,7 @@ function GalleryPage() {
                   <MediaPlaceholder
                     label={item.label}
                     kind={item.kind}
+                    src={item.src}
                     aspect={item.tall ? "aspect-[3/4]" : "aspect-[4/3]"}
                     className="transition-transform duration-1000 ease-out group-hover:scale-105"
                   />
@@ -117,8 +139,9 @@ function GalleryPage() {
           {open && (
             /* REPLACE: full-size image, or a <video controls> for video items */
             <MediaPlaceholder
-              label={open.kind === "video" ? `${open.label} — video playback` : open.label}
+              label={open.label}
               kind={open.kind}
+              src={open.src}
               aspect="aspect-video"
               className="w-full"
             />

@@ -3,23 +3,37 @@ import { Camera, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Neutral placeholder standing in for real photography and video.
- *
- * REPLACE: swap each <MediaPlaceholder /> for an <img> or <video> using your
- * own asset, keeping the same wrapper classes so the layout is unchanged.
- * The `label` describes the shot we recommend for that slot.
+ * Media slot. When `src` is provided it renders the real photo; otherwise a
+ * neutral branded placeholder stands in and `label` describes the shot we
+ * recommend for that slot.
  */
 export function MediaPlaceholder({
   label,
   kind = "image",
   className,
   aspect = "aspect-[4/3]",
+  src,
 }: {
   label: string;
   kind?: "image" | "video";
   className?: string;
   aspect?: string;
+  src?: string;
 }) {
+  if (src) {
+    return (
+      <div className={cn("relative overflow-hidden bg-navy", aspect, className)}>
+        <img
+          src={src}
+          alt={label}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       role="img"

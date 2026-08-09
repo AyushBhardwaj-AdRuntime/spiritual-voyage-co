@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
 
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
+import { photoAt } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
 import {
   Accordion,
@@ -51,6 +52,7 @@ function PackageDetail() {
           {/* REPLACE: banner image for {pkg.name} */}
           <MediaPlaceholder
             label={`${pkg.name} banner`}
+            src={photoAt(pkg.slug.length)}
             aspect=""
             className="h-full w-full opacity-25"
           />
@@ -146,10 +148,11 @@ function PackageDetail() {
             <Reveal className="mt-20">
               <h2 className="text-2xl">From this journey</h2>
               <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-                {pkg.galleryCaptions.map((caption) => (
+                {pkg.galleryCaptions.map((caption, gi) => (
                   <div key={caption} className="overflow-hidden">
                     <MediaPlaceholder
                       label={caption}
+                      src={photoAt(gi)}
                       aspect="aspect-square"
                       className="transition-transform duration-1000 ease-out hover:scale-105"
                     />

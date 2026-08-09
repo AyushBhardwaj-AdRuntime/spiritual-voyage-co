@@ -4,6 +4,7 @@ import { useState } from "react";
 import { z } from "zod";
 
 import { PageHero } from "@/components/site/PageHero";
+import { media } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
 import { packages, type TourPackage } from "@/data/packages";
 import { site } from "@/data/site";
@@ -91,6 +92,7 @@ function BookingPage() {
         title="Begin your booking"
         intro="Two short steps. No payment is taken here — we confirm availability with you first."
         mediaLabel="Pilgrims arriving at the Haram"
+        mediaSrc={media.haramArches}
       />
 
       <section className="bg-background py-24">
