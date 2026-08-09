@@ -32,8 +32,6 @@ export const Route = createFileRoute("/compare")({
   component: ComparePage,
 });
 
-/** Every inclusion mentioned by any package, in a stable order. */
-const allInclusions = Array.from(new Set(packages.flatMap((p) => p.included)));
 
 const rowLabel = "text-[0.6rem] tracking-[0.22em] text-muted-foreground uppercase";
 
