@@ -26,8 +26,12 @@ export function MediaPlaceholder({
         <img
           src={src}
           alt={label}
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          {...(priority ? { fetchPriority: "high" as const } : {})}
           decoding="async"
+          sizes={sizes}
+          width={1600}
+          height={1200}
           className="h-full w-full object-cover"
         />
       </div>

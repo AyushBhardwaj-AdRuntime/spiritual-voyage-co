@@ -1,6 +1,6 @@
 import haramArches from "@/assets/haram-arches.jpg.asset.json";
 import haramQuranDawn from "@/assets/haram-quran-dawn.jpg.asset.json";
-import heroLoop from "@/assets/hero-loop.mp4.asset.json";
+import heroLoop from "@/assets/hero-loop-v2.mp4.asset.json";
 import heroPoster from "@/assets/hero-poster.jpg.asset.json";
 import kabahClocktower from "@/assets/kabah-clocktower.jpg.asset.json";
 import madinahDomes from "@/assets/madinah-domes.jpg.asset.json";
