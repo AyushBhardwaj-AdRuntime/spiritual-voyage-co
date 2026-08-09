@@ -3,6 +3,8 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import logoAsset from "@/assets/logo.jpg.asset.json";
+import { CurrencyToggle } from "@/components/site/CurrencyToggle";
+
 import { navLinks, site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
