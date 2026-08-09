@@ -58,10 +58,16 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link to="/faq" className="link-quiet transition-colors hover:text-cream">
+                FAQ
+              </Link>
+            </li>
+            <li>
               <Link to="/guides" className="link-quiet transition-colors hover:text-cream">
                 Guides
               </Link>
             </li>
+
             <li>
               <Link to="/booking" className="link-quiet transition-colors hover:text-cream">
                 Booking

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomPackageRouteImport } from './routes/custom-package'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -42,6 +43,11 @@ const ContactRoute = ContactRouteImport.update({
 const CustomPackageRoute = CustomPackageRouteImport.update({
   id: '/custom-package',
   path: '/custom-package',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalleryRoute = GalleryRouteImport.update({
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
   '/custom-package': typeof CustomPackageRoute
+  '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/guides': typeof GuidesRoute
   '/privacy': typeof PrivacyRoute
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
   '/custom-package': typeof CustomPackageRoute
+  '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/guides': typeof GuidesRoute
   '/privacy': typeof PrivacyRoute
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
   '/custom-package': typeof CustomPackageRoute
+  '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/guides': typeof GuidesRoute
   '/privacy': typeof PrivacyRoute
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/booking'
     | '/contact'
     | '/custom-package'
+    | '/faq'
     | '/gallery'
     | '/guides'
     | '/privacy'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/booking'
     | '/contact'
     | '/custom-package'
+    | '/faq'
     | '/gallery'
     | '/guides'
     | '/privacy'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/booking'
     | '/contact'
     | '/custom-package'
+    | '/faq'
     | '/gallery'
     | '/guides'
     | '/privacy'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   BookingRoute: typeof BookingRoute
   ContactRoute: typeof ContactRoute
   CustomPackageRoute: typeof CustomPackageRoute
+  FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
   GuidesRoute: typeof GuidesRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -240,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/custom-package'
       fullPath: '/custom-package'
       preLoaderRoute: typeof CustomPackageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery': {
@@ -320,6 +340,7 @@ const rootRouteChildren: RootRouteChildren = {
   BookingRoute: BookingRoute,
   ContactRoute: ContactRoute,
   CustomPackageRoute: CustomPackageRoute,
+  FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
   GuidesRoute: GuidesRoute,
   PrivacyRoute: PrivacyRoute,

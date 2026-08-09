@@ -217,7 +217,14 @@ function PackageDetail() {
                   </AccordionItem>
                 ))}
               </Accordion>
+              <Link
+                to="/faq"
+                className="link-quiet mt-8 inline-block text-[0.65rem] tracking-[0.2em] uppercase"
+              >
+                Read all questions and answers
+              </Link>
             </Reveal>
+
           </div>
 
           {/* Sticky pricing box */}
