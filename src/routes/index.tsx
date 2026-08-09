@@ -7,6 +7,7 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
 import { photoAt } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
+import { TrustBadges } from "@/components/site/TrustBadges";
 import { packages } from "@/data/packages";
 import { site } from "@/data/site";
 
