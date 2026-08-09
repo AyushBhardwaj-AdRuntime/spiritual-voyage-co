@@ -20,6 +20,7 @@ export function whatsappLink(message: string) {
 export const navLinks = [
   { to: "/", label: "Home" },
   { to: "/packages", label: "Packages" },
+  { to: "/compare", label: "Compare" },
   { to: "/gallery", label: "Gallery" },
   { to: "/visa-assistance", label: "Visa Help" },
   { to: "/why-choose-us", label: "Why Choose Us" },
