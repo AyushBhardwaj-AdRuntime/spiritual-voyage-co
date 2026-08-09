@@ -52,7 +52,7 @@ function PackageDetail() {
           <MediaPlaceholder
             label={`${pkg.name} banner`}
             aspect=""
-            className="h-full w-full opacity-60"
+            className="h-full w-full opacity-25"
           />
         </div>
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-navy via-navy/70 to-navy/30" />
