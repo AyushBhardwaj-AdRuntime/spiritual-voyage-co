@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
  */
 export type ThemeName = "cream" | "sand" | "navy";
 
-export const themes: { name: ThemeName; label: ThemeName extends never ? never : string; swatch: string }[] = [
+export const themes: { name: ThemeName; label: string; swatch: string }[] = [
   { name: "cream", label: "Cream", swatch: "var(--cream)" },
   { name: "sand", label: "Sand", swatch: "oklch(0.92 0.032 82)" },
   { name: "navy", label: "Navy", swatch: "var(--navy)" },
