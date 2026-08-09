@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
+import { media } from "@/data/media";
 
 /**
  * Scroll-pinned storytelling sequence.
@@ -12,22 +13,27 @@ import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
 const frames = [
   {
     media: "Kaaba at first light",
+    src: media.kabah,
     caption: "The first sight of it. Nothing prepares you, and nothing needs to.",
   },
   {
     media: "Crowds in prayer at the Haram",
+    src: media.haramArches,
     caption: "Thousands of languages, one direction, one silence between the lines.",
   },
   {
     media: "The green dome of Masjid an-Nabawi",
+    src: media.madinahDomes,
     caption: "Madinah receives you differently — slower, softer, like coming home.",
   },
   {
     media: "Madinah street at dusk",
+    src: media.madinahGate,
     caption: "Evenings spent walking streets that have held these footsteps for centuries.",
   },
   {
     media: "Pilgrims leaving after Fajr",
+    src: media.haramDawn,
     caption: "And when you leave, part of you stays. That part is why people return.",
   },
 ];
@@ -75,7 +81,7 @@ export function ScrollStory() {
             className="absolute inset-0 transition-opacity duration-1200 ease-out"
             style={{ opacity: i === active ? 1 : 0 }}
           >
-            <MediaPlaceholder label={frame.media} aspect="" className="h-full w-full" />
+            <MediaPlaceholder label={frame.media} src={frame.src} aspect="" className="h-full w-full" />
           </div>
         ))}
 

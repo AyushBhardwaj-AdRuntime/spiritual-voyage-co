@@ -9,20 +9,22 @@ export function PageHero({
   title,
   intro,
   mediaLabel,
+  mediaSrc,
   children,
 }: {
   eyebrow: string;
   title: string;
   intro?: string;
   mediaLabel?: string;
+  mediaSrc?: string;
   children?: ReactNode;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy pt-36 pb-24 text-cream">
       {mediaLabel && (
-        <div className="absolute inset-0 opacity-20">
+        <div className={mediaSrc ? "absolute inset-0 opacity-45" : "absolute inset-0 opacity-20"}>
           {/* REPLACE: banner image for this page */}
-          <MediaPlaceholder label={mediaLabel} className="h-full w-full" aspect="" />
+          <MediaPlaceholder label={mediaLabel} src={mediaSrc} className="h-full w-full" aspect="" />
         </div>
       )}
       <div

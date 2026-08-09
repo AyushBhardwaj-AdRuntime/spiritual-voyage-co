@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Award, BadgeCheck, HeartHandshake, Quote, ShieldCheck, Users } from "lucide-react";
 
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
+import { media } from "@/data/media";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { site } from "@/data/site";
@@ -93,7 +94,7 @@ function WhyChooseUsPage() {
           </Reveal>
           <Reveal delay={140}>
             {/* REPLACE: photo of your team or a past group */}
-            <MediaPlaceholder label="Our first group, 2008" aspect="aspect-[4/5]" />
+            <MediaPlaceholder label="Our first group, 2008" src={media.madinahGate} aspect="aspect-[4/5]" />
           </Reveal>
         </div>
       </section>

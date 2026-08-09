@@ -5,6 +5,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { ScrollStory } from "@/components/home/ScrollStory";
 import { Testimonials } from "@/components/home/Testimonials";
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
+import { photoAt } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
 import { packages } from "@/data/packages";
 import { site } from "@/data/site";
@@ -106,6 +107,7 @@ function Home() {
                     {/* REPLACE: hero photo for {pkg.name} */}
                     <MediaPlaceholder
                       label={`${pkg.name} photo`}
+                      src={photoAt(i)}
                       className="transition-transform duration-1000 ease-out group-hover:scale-105"
                     />
                   </div>
@@ -164,6 +166,7 @@ function Home() {
                 <div className="overflow-hidden">
                   <MediaPlaceholder
                     label={label}
+                    src={photoAt(i)}
                     aspect="aspect-square"
                     className="transition-transform duration-1000 ease-out hover:scale-105"
                   />

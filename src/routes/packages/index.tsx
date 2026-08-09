@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
+import { photoAt } from "@/data/media";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { packages } from "@/data/packages";
@@ -75,6 +76,7 @@ function PackagesPage() {
                     {/* REPLACE: package photo */}
                     <MediaPlaceholder
                       label={`${pkg.name} photo`}
+                      src={photoAt(i)}
                       className="transition-transform duration-1000 ease-out group-hover:scale-105"
                     />
                   </div>
