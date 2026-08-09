@@ -3,6 +3,7 @@ import { Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Youtube } from
 import { useState } from "react";
 import { toast } from "sonner";
 
+import logoAsset from "@/assets/logo.jpg.asset.json";
 import { navLinks, site } from "@/data/site";
 
 export function SiteFooter() {
