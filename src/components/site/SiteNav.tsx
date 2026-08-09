@@ -72,7 +72,7 @@ export function SiteNav() {
             aria-label={open ? "Close menu" : "Open menu"}
             className="inline-flex size-10 items-center justify-center border border-cream/25 text-cream lg:hidden"
           >
-            {open ? <Menu className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
+            {open ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
           </button>
         </div>
       </nav>
