@@ -24,7 +24,14 @@ export function PageHero({
       {mediaLabel && (
         <div className={mediaSrc ? "absolute inset-0 opacity-45" : "absolute inset-0 opacity-20"}>
           {/* REPLACE: banner image for this page */}
-          <MediaPlaceholder label={mediaLabel} src={mediaSrc} className="h-full w-full" aspect="" />
+          <MediaPlaceholder
+            label={mediaLabel}
+            src={mediaSrc}
+            className="h-full w-full"
+            aspect=""
+            priority
+            sizes="100vw"
+          />
         </div>
       )}
       <div
