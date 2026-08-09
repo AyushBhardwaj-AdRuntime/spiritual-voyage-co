@@ -13,12 +13,17 @@ export function MediaPlaceholder({
   className,
   aspect = "aspect-[4/3]",
   src,
+  priority = false,
+  sizes = "(min-width: 1024px) 50vw, 100vw",
 }: {
   label: string;
   kind?: "image" | "video";
   className?: string;
   aspect?: string;
   src?: string | undefined;
+  /** Set on the first above-the-fold image of a page so it loads eagerly. */
+  priority?: boolean;
+  sizes?: string;
 }) {
   if (src) {
     return (
