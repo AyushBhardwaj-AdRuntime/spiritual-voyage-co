@@ -3,6 +3,8 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import logoAsset from "@/assets/logo.jpg.asset.json";
+import { CurrencyToggle } from "@/components/site/CurrencyToggle";
+
 import { navLinks, site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -62,9 +64,11 @@ export function SiteNav() {
         </ul>
 
         <div className="flex shrink-0 items-center gap-3">
+          <CurrencyToggle className="hidden sm:flex" />
           <Link to="/booking" className="btn-gold hidden lg:inline-flex">
             Book Now
           </Link>
+
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -116,6 +120,8 @@ export function SiteNav() {
           <Link to="/booking" className="btn-gold mt-12 w-full">
             Book Now
           </Link>
+          <CurrencyToggle className="mt-6 sm:hidden" />
+
         </div>
       )}
     </header>

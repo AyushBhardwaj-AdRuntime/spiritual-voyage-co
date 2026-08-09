@@ -18,7 +18,7 @@ export function MediaPlaceholder({
   kind?: "image" | "video";
   className?: string;
   aspect?: string;
-  src?: string;
+  src?: string | undefined;
 }) {
   if (src) {
     return (

@@ -259,3 +259,45 @@
     scroll-behavior: auto;
   }
 }
+
+/* Printable itinerary — powers the "Download itinerary (PDF)" button. */
+@media print {
+  header,
+  footer,
+  [data-slot="toaster"],
+  .print\:hidden {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  /* Expand collapsed accordions (itinerary, FAQs) so the PDF is complete. */
+  [data-radix-collapsible-content],
+  [data-state="closed"] {
+    display: revert !important;
+    height: auto !important;
+    overflow: visible !important;
+    animation: none !important;
+  }
+
+  [hidden] {
+    display: revert !important;
+  }
+
+  section {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  aside {
+    position: static !important;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

@@ -12,7 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CustomPackageRouteImport } from './routes/custom-package'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as GuidesRouteImport } from './routes/guides'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VisaAssistanceRouteImport } from './routes/visa-assistance'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
 import { Route as PackagesIndexRouteImport } from './routes/packages/index'
 import { Route as PackagesSlugRouteImport } from './routes/packages/$slug'
@@ -32,9 +39,44 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CustomPackageRoute = CustomPackageRouteImport.update({
+  id: '/custom-package',
+  path: '/custom-package',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesRoute = GuidesRouteImport.update({
+  id: '/guides',
+  path: '/guides',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisaAssistanceRoute = VisaAssistanceRouteImport.update({
+  id: '/visa-assistance',
+  path: '/visa-assistance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WhyChooseUsRoute = WhyChooseUsRouteImport.update({
@@ -57,7 +99,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/custom-package': typeof CustomPackageRoute
   '/gallery': typeof GalleryRoute
+  '/guides': typeof GuidesRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/visa-assistance': typeof VisaAssistanceRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/packages/$slug': typeof PackagesSlugRoute
   '/packages/': typeof PackagesIndexRoute
@@ -66,7 +115,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/custom-package': typeof CustomPackageRoute
   '/gallery': typeof GalleryRoute
+  '/guides': typeof GuidesRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/visa-assistance': typeof VisaAssistanceRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/packages/$slug': typeof PackagesSlugRoute
   '/packages': typeof PackagesIndexRoute
@@ -76,7 +132,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/custom-package': typeof CustomPackageRoute
   '/gallery': typeof GalleryRoute
+  '/guides': typeof GuidesRoute
+  '/privacy': typeof PrivacyRoute
+  '/refund-policy': typeof RefundPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
+  '/visa-assistance': typeof VisaAssistanceRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/packages/$slug': typeof PackagesSlugRoute
   '/packages/': typeof PackagesIndexRoute
@@ -87,7 +150,14 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/contact'
+    | '/custom-package'
     | '/gallery'
+    | '/guides'
+    | '/privacy'
+    | '/refund-policy'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/visa-assistance'
     | '/why-choose-us'
     | '/packages/$slug'
     | '/packages/'
@@ -96,7 +166,14 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/contact'
+    | '/custom-package'
     | '/gallery'
+    | '/guides'
+    | '/privacy'
+    | '/refund-policy'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/visa-assistance'
     | '/why-choose-us'
     | '/packages/$slug'
     | '/packages'
@@ -105,7 +182,14 @@ export interface FileRouteTypes {
     | '/'
     | '/booking'
     | '/contact'
+    | '/custom-package'
     | '/gallery'
+    | '/guides'
+    | '/privacy'
+    | '/refund-policy'
+    | '/sitemap.xml'
+    | '/terms'
+    | '/visa-assistance'
     | '/why-choose-us'
     | '/packages/$slug'
     | '/packages/'
@@ -115,7 +199,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BookingRoute: typeof BookingRoute
   ContactRoute: typeof ContactRoute
+  CustomPackageRoute: typeof CustomPackageRoute
   GalleryRoute: typeof GalleryRoute
+  GuidesRoute: typeof GuidesRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RefundPolicyRoute: typeof RefundPolicyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
+  VisaAssistanceRoute: typeof VisaAssistanceRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
   PackagesSlugRoute: typeof PackagesSlugRoute
   PackagesIndexRoute: typeof PackagesIndexRoute
@@ -144,11 +235,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/custom-package': {
+      id: '/custom-package'
+      path: '/custom-package'
+      fullPath: '/custom-package'
+      preLoaderRoute: typeof CustomPackageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gallery': {
       id: '/gallery'
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides': {
+      id: '/guides'
+      path: '/guides'
+      fullPath: '/guides'
+      preLoaderRoute: typeof GuidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visa-assistance': {
+      id: '/visa-assistance'
+      path: '/visa-assistance'
+      fullPath: '/visa-assistance'
+      preLoaderRoute: typeof VisaAssistanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/why-choose-us': {
@@ -179,7 +319,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BookingRoute: BookingRoute,
   ContactRoute: ContactRoute,
+  CustomPackageRoute: CustomPackageRoute,
   GalleryRoute: GalleryRoute,
+  GuidesRoute: GuidesRoute,
+  PrivacyRoute: PrivacyRoute,
+  RefundPolicyRoute: RefundPolicyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
+  VisaAssistanceRoute: VisaAssistanceRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,
   PackagesSlugRoute: PackagesSlugRoute,
   PackagesIndexRoute: PackagesIndexRoute,
@@ -187,13 +334,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

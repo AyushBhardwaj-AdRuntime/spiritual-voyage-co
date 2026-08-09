@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Check, X } from "lucide-react";
+import { Check, Download, MessageCircle, X } from "lucide-react";
 
+import { CurrencyNote } from "@/components/site/CurrencyToggle";
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
 import { photoAt } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
@@ -11,7 +12,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { getPackage, type TourPackage } from "@/data/packages";
-import { site } from "@/data/site";
+import { site, whatsappLink } from "@/data/site";
+import { usePrice } from "@/lib/currency";
+
 
 export const Route = createFileRoute("/packages/$slug")({
   loader: ({ params }) => {
@@ -36,13 +39,47 @@ export const Route = createFileRoute("/packages/$slug")({
         { property: "og:url", content: `/packages/${params.slug}` },
       ],
       links: [{ rel: "canonical", href: `/packages/${params.slug}` }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: pkg.name,
+            description: pkg.shortDescription,
+            brand: { "@type": "Organization", name: site.name },
+            offers: {
+              "@type": "Offer",
+              priceCurrency: "INR",
+              price: pkg.fromPriceInr,
+              availability: "https://schema.org/InStock",
+              url: `/packages/${params.slug}`,
+            },
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: pkg.faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          }),
+        },
+      ],
     };
   },
+
   component: PackageDetail,
 });
 
 function PackageDetail() {
   const { pkg } = Route.useLoaderData() as { pkg: TourPackage };
+  const price = usePrice(pkg.fromPriceInr);
+
 
   return (
     <>
@@ -189,8 +226,9 @@ function PackageDetail() {
               <p className="text-[0.6rem] tracking-[0.22em] text-muted-foreground uppercase">
                 Starting from
               </p>
-              <p className="mt-3 font-serif text-4xl">{pkg.fromPrice}</p>
+              <p className="mt-3 font-serif text-4xl">{price}</p>
               <p className="mt-1 text-xs text-muted-foreground">per person, sharing</p>
+              <CurrencyNote className="mt-3" />
               <dl className="mt-8 space-y-3 border-t border-border pt-6 text-sm">
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground">Duration</dt>
@@ -212,13 +250,30 @@ function PackageDetail() {
               >
                 Book this package
               </Link>
-              <a href={site.whatsapp} target="_blank" rel="noreferrer" className="btn-quiet mt-3 w-full text-foreground">
-                Ask on WhatsApp
+              <a
+                href={whatsappLink(
+                  `Assalamu alaikum — I'd like to ask about the ${pkg.name} package (${pkg.duration}).`,
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-quiet mt-3 w-full text-foreground"
+              >
+                <MessageCircle className="size-4" aria-hidden />
+                Ask about this package
               </a>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="btn-quiet mt-3 w-full text-foreground print:hidden"
+              >
+                <Download className="size-4" aria-hidden />
+                Download itinerary (PDF)
+              </button>
               <p className="mt-6 text-center text-xs text-muted-foreground">
                 {site.responsePromise}
               </p>
             </div>
+
           </aside>
         </div>
       </section>

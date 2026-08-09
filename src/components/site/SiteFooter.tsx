@@ -4,7 +4,9 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import logoAsset from "@/assets/logo.jpg.asset.json";
-import { navLinks, site } from "@/data/site";
+import { TrustBadges } from "@/components/site/TrustBadges";
+import { legalLinks, navLinks, site } from "@/data/site";
+
 
 export function SiteFooter() {
   const [email, setEmail] = useState("");
@@ -51,12 +53,34 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
+              <Link to="/custom-package" className="link-quiet transition-colors hover:text-cream">
+                Custom &amp; Group
+              </Link>
+            </li>
+            <li>
+              <Link to="/guides" className="link-quiet transition-colors hover:text-cream">
+                Guides
+              </Link>
+            </li>
+            <li>
               <Link to="/booking" className="link-quiet transition-colors hover:text-cream">
                 Booking
               </Link>
             </li>
           </ul>
+
+          <h2 className="mt-10 text-[0.65rem] tracking-[0.24em] text-gold uppercase">Legal</h2>
+          <ul className="mt-6 space-y-3 text-sm text-cream/75">
+            {legalLinks.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className="link-quiet transition-colors hover:text-cream">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
+
 
         <div>
           <h2 className="text-[0.65rem] tracking-[0.24em] text-gold uppercase">Reach us</h2>
@@ -122,6 +146,11 @@ export function SiteFooter() {
           </form>
         </div>
       </div>
+
+      <div className="mx-auto max-w-7xl px-6 pb-16 lg:px-10">
+        <TrustBadges tone="dark" />
+      </div>
+
 
       <div className="border-t border-cream/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 text-[0.7rem] text-cream/50 sm:flex-row sm:items-center sm:justify-between lg:px-10">

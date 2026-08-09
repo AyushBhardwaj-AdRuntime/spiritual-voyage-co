@@ -7,6 +7,8 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
 import { photoAt } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
+import { TrustBadges } from "@/components/site/TrustBadges";
+import { Price } from "@/lib/currency";
 import { packages } from "@/data/packages";
 import { site } from "@/data/site";
 
@@ -81,11 +83,16 @@ function Home() {
               </Reveal>
             ))}
           </ul>
-          <Reveal className="mt-14">
+          <TrustBadges tone="dark" className="mt-6" />
+          <Reveal className="mt-14 flex flex-wrap gap-3">
             <Link to="/why-choose-us" className="btn-quiet text-cream">
               More about us
             </Link>
+            <Link to="/visa-assistance" className="btn-quiet text-cream">
+              Visa assistance
+            </Link>
           </Reveal>
+
         </div>
       </section>
 
@@ -120,7 +127,7 @@ function Home() {
                       {pkg.shortDescription}
                     </p>
                     <p className="mt-8 text-sm text-foreground">
-                      From <span className="font-serif text-2xl">{pkg.fromPrice}</span>
+                      From <span className="font-serif text-2xl"><Price inr={pkg.fromPriceInr} /></span>
                     </p>
                     <Link
                       to="/packages/$slug"

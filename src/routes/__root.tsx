@@ -16,6 +16,8 @@ import { Toaster } from "../components/ui/sonner";
 import { site } from "../data/site";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CurrencyProvider } from "../lib/currency";
+
 
 function NotFoundComponent() {
   return (
@@ -91,8 +93,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@300;400;500;600&display=swap",
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
+
     scripts: [
+      /**
+       * Plausible analytics. Set VITE_PLAUSIBLE_DOMAIN to your live domain
+       * (e.g. safarxglobal.com) and the script loads automatically.
+       */
+      ...(import.meta.env['VITE_PLAUSIBLE_DOMAIN']
+        ? [
+            {
+              src: "https://plausible.io/js/script.js",
+              defer: true,
+              "data-domain": import.meta.env['VITE_PLAUSIBLE_DOMAIN'] as string,
+            },
+          ]
+        : []),
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -113,6 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         }),
       },
     ],
+
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -139,14 +158,17 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <PageLoader />
-      <SiteNav />
-      <main id="main">
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
-      </main>
-      <SiteFooter />
-      <Toaster />
+      <CurrencyProvider>
+        <PageLoader />
+        <SiteNav />
+        <main id="main">
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </main>
+        <SiteFooter />
+        <Toaster />
+      </CurrencyProvider>
     </QueryClientProvider>
   );
 }
+
