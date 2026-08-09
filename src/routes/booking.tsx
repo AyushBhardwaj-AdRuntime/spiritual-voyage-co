@@ -5,7 +5,7 @@ import { z } from "zod";
 
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
-import { packages } from "@/data/packages";
+import { packages, type TourPackage } from "@/data/packages";
 import { site } from "@/data/site";
 
 const searchSchema = z.object({
@@ -41,9 +41,10 @@ const labelClass = "text-[0.6rem] tracking-[0.22em] text-muted-foreground upperc
 
 function BookingPage() {
   const search = Route.useSearch();
-  const [slug, setSlug] = useState(search.package ?? packages[0].slug);
+  const fallback = packages[0] as TourPackage;
+  const [slug, setSlug] = useState(search.package ?? fallback.slug);
   const [submitted, setSubmitted] = useState(false);
-  const selected = packages.find((p) => p.slug === slug) ?? packages[0];
+  const selected: TourPackage = packages.find((p) => p.slug === slug) ?? fallback;
 
   if (submitted) {
     return (
