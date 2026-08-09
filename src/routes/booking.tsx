@@ -50,6 +50,8 @@ function BookingPage() {
   const [slug, setSlug] = useState(search.package ?? fallback.slug);
   const [submitted, setSubmitted] = useState(false);
   const selected: TourPackage = packages.find((p) => p.slug === slug) ?? fallback;
+  const price = usePrice(selected.fromPriceInr);
+
 
   if (submitted) {
     return (
