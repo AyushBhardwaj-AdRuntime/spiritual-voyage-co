@@ -17,6 +17,8 @@ import { site } from "../data/site";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CurrencyProvider } from "../lib/currency";
+import { ThemeProvider } from "../lib/theme";
+import { WhatsAppFab } from "../components/site/WhatsAppFab";
 
 
 function NotFoundComponent() {
@@ -158,6 +160,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
       <CurrencyProvider>
         <PageLoader />
         <SiteNav />
@@ -166,8 +169,10 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
+        <WhatsAppFab />
         <Toaster />
       </CurrencyProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

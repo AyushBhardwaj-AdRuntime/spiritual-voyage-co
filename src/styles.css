@@ -120,6 +120,22 @@
   --ring: var(--gold);
 }
 
+/* Sand reading theme — warmer paper tone, same gold accent. */
+.theme-sand {
+  --background: oklch(0.93 0.028 82);
+  --foreground: var(--navy);
+  --card: oklch(0.958 0.021 84);
+  --card-foreground: var(--navy);
+  --popover: oklch(0.958 0.021 84);
+  --popover-foreground: var(--navy);
+  --muted: oklch(0.9 0.03 82);
+  --muted-foreground: oklch(0.46 0.028 70);
+  --accent: oklch(0.9 0.03 82);
+  --accent-foreground: var(--navy);
+  --border: oklch(0.84 0.03 82);
+  --input: oklch(0.84 0.03 82);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

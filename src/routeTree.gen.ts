@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BookingRouteImport } from './routes/booking'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomPackageRouteImport } from './routes/custom-package'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -33,6 +34,11 @@ const IndexRoute = IndexRouteImport.update({
 const BookingRoute = BookingRouteImport.update({
   id: '/booking',
   path: '/booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -104,6 +110,7 @@ const PackagesSlugRoute = PackagesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/custom-package': typeof CustomPackageRoute
   '/faq': typeof FaqRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/custom-package': typeof CustomPackageRoute
   '/faq': typeof FaqRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/booking': typeof BookingRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/custom-package': typeof CustomPackageRoute
   '/faq': typeof FaqRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/booking'
+    | '/compare'
     | '/contact'
     | '/custom-package'
     | '/faq'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/booking'
+    | '/compare'
     | '/contact'
     | '/custom-package'
     | '/faq'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/booking'
+    | '/compare'
     | '/contact'
     | '/custom-package'
     | '/faq'
@@ -210,6 +222,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BookingRoute: typeof BookingRoute
+  CompareRoute: typeof CompareRoute
   ContactRoute: typeof ContactRoute
   CustomPackageRoute: typeof CustomPackageRoute
   FaqRoute: typeof FaqRoute
@@ -239,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/booking'
       fullPath: '/booking'
       preLoaderRoute: typeof BookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -338,6 +358,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BookingRoute: BookingRoute,
+  CompareRoute: CompareRoute,
   ContactRoute: ContactRoute,
   CustomPackageRoute: CustomPackageRoute,
   FaqRoute: FaqRoute,

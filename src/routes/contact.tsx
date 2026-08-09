@@ -3,7 +3,7 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
+import { LocationMap } from "@/components/site/LocationMap";
 import { PageHero } from "@/components/site/PageHero";
 import { media } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
@@ -197,10 +197,7 @@ function ContactPage() {
               </a>
             </div>
 
-            <div className="mt-6">
-              {/* REPLACE: embed a Google Maps iframe for the office address */}
-              <MediaPlaceholder label="Map — Mosque Rd, Fraser Town" aspect="aspect-[4/3]" />
-            </div>
+            <LocationMap className="mt-6" />
           </Reveal>
         </div>
       </section>
