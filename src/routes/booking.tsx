@@ -10,7 +10,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { SecurityNote } from "@/components/site/SecurityNote";
 import { packages, type TourPackage } from "@/data/packages";
 import { site } from "@/data/site";
-import { usePrice } from "@/lib/currency";
+import { Price, usePrice } from "@/lib/currency";
 
 
 const searchSchema = z.object({
@@ -134,7 +134,7 @@ function BookingPage() {
                         {pkg.shortDescription}
                       </span>
                       <span className="mt-4 block text-sm">
-                        From <span className="font-serif text-xl">{pkg.fromPrice}</span> per person
+                        From <span className="font-serif text-xl"><Price inr={pkg.fromPriceInr} /></span> per person
                       </span>
                     </span>
                   </label>

@@ -8,6 +8,7 @@ import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
 import { photoAt } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
 import { TrustBadges } from "@/components/site/TrustBadges";
+import { Price } from "@/lib/currency";
 import { packages } from "@/data/packages";
 import { site } from "@/data/site";
 
@@ -126,7 +127,7 @@ function Home() {
                       {pkg.shortDescription}
                     </p>
                     <p className="mt-8 text-sm text-foreground">
-                      From <span className="font-serif text-2xl">{pkg.fromPrice}</span>
+                      From <span className="font-serif text-2xl"><Price inr={pkg.fromPriceInr} /></span>
                     </p>
                     <Link
                       to="/packages/$slug"

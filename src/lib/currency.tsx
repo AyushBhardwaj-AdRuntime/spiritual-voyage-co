@@ -64,3 +64,8 @@ export function usePrice(amountInr: number) {
   const { currency } = useCurrency();
   return formatPrice(amountInr, currency);
 }
+
+/** Inline price in the reader's selected currency — safe to use inside loops. */
+export function Price({ inr }: { inr: number }) {
+  return <>{usePrice(inr)}</>;
+}
