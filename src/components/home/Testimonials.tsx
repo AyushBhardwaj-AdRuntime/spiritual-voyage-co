@@ -1,6 +1,7 @@
 import { Quote } from "lucide-react";
 
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
+import { photoAt } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
 import {
   Carousel,

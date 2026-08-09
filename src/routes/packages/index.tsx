@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
-import { photoAt } from "@/data/media";
+import { media, photoAt } from "@/data/media";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { packages } from "@/data/packages";
@@ -37,6 +37,7 @@ function PackagesPage() {
         title="Choose the journey that suits how you travel"
         intro="Three packages, one standard of care. The differences are in comfort, pace and proximity — never in the attention you receive."
         mediaLabel="Wide view of the Haram courtyard"
+        mediaSrc={media.haramArches}
       />
 
       <section className="bg-background py-24">

@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
 import { PageHero } from "@/components/site/PageHero";
+import { media, photoAt } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { site } from "@/data/site";
@@ -63,6 +64,7 @@ function GalleryPage() {
         title="Moments from the journey"
         intro="Real frames from recent departures. No stock photography, no borrowed images — only what our pilgrims and guides brought home."
         mediaLabel="Panorama of Masjid al-Haram"
+        mediaSrc={media.haramDawn}
       />
 
       <section className="bg-background py-20">
@@ -98,6 +100,7 @@ function GalleryPage() {
                   <MediaPlaceholder
                     label={item.label}
                     kind={item.kind}
+                    src={photoAt(items.indexOf(item))}
                     aspect={item.tall ? "aspect-[3/4]" : "aspect-[4/3]"}
                     className="transition-transform duration-1000 ease-out group-hover:scale-105"
                   />
@@ -117,8 +120,9 @@ function GalleryPage() {
           {open && (
             /* REPLACE: full-size image, or a <video controls> for video items */
             <MediaPlaceholder
-              label={open.kind === "video" ? `${open.label} — video playback` : open.label}
+              label={open.label}
               kind={open.kind}
+              src={photoAt(items.indexOf(open))}
               aspect="aspect-video"
               className="w-full"
             />

@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { MediaPlaceholder } from "@/components/site/MediaPlaceholder";
 import { PageHero } from "@/components/site/PageHero";
+import { media } from "@/data/media";
 import { Reveal } from "@/components/site/Reveal";
 import { packages } from "@/data/packages";
 import { site } from "@/data/site";
@@ -43,6 +44,7 @@ function ContactPage() {
         title="Ask us anything, even if you are only thinking about it"
         intro="There is no obligation in a question. Many of our pilgrims write to us months before they travel — sometimes years. Whenever you write, someone real will answer."
         mediaLabel="Our office on Mosque Road"
+        mediaSrc={media.madinahDomes}
       />
 
       <section className="bg-background py-24">

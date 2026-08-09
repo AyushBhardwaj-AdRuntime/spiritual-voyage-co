@@ -66,6 +66,7 @@ function WhyChooseUsPage() {
         title="A small company that has quietly done this for a long time"
         intro={`${site.legalName} began in Fraser Town, Bengaluru, arranging journeys for neighbours. Today we take pilgrims from across the world — with the same standard of care we started with.`}
         mediaLabel="Our team at the office"
+        mediaSrc={media.kabah}
       />
 
       {/* Our story */}
