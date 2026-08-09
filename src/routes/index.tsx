@@ -81,11 +81,16 @@ function Home() {
               </Reveal>
             ))}
           </ul>
-          <Reveal className="mt-14">
+          <TrustBadges tone="dark" className="mt-6" />
+          <Reveal className="mt-14 flex flex-wrap gap-3">
             <Link to="/why-choose-us" className="btn-quiet text-cream">
               More about us
             </Link>
+            <Link to="/visa-assistance" className="btn-quiet text-cream">
+              Visa assistance
+            </Link>
           </Reveal>
+
         </div>
       </section>
 
