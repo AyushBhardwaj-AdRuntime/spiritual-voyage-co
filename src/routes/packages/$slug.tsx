@@ -9,7 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { getPackage } from "@/data/packages";
+import { getPackage, type TourPackage } from "@/data/packages";
 import { site } from "@/data/site";
 
 export const Route = createFileRoute("/packages/$slug")({
@@ -41,7 +41,7 @@ export const Route = createFileRoute("/packages/$slug")({
 });
 
 function PackageDetail() {
-  const { pkg } = Route.useLoaderData();
+  const { pkg } = Route.useLoaderData() as { pkg: TourPackage };
 
   return (
     <>
