@@ -36,14 +36,14 @@ export function SiteNav() {
         aria-label="Main"
         className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6 lg:px-10"
       >
-        {/* REPLACE: swap this wordmark for your logo JPG (max-height 40px) */}
-        <Link to="/" className="flex min-w-0 flex-col leading-none">
-          <span className="font-serif text-lg tracking-[0.24em] text-cream uppercase">
-            {site.name}
-          </span>
-          <span className="mt-1 truncate text-[0.55rem] tracking-[0.24em] text-gold uppercase">
-            {site.legalName}
-          </span>
+        <Link to="/" className="flex min-w-0 items-center">
+          <img
+            src={logoAsset.url}
+            alt={`${site.name} logo`}
+            className="h-14 w-auto object-contain"
+            width="56"
+            height="100"
+          />
         </Link>
 
         <ul className="hidden items-center gap-9 lg:flex">
@@ -81,9 +81,15 @@ export function SiteNav() {
       {open && (
         <div id="mobile-nav" className="fixed inset-0 z-60 flex flex-col bg-navy px-6 pt-6 lg:hidden">
           <div className="flex items-center justify-between">
-            <span className="font-serif text-lg tracking-[0.24em] text-cream uppercase">
-              {site.name}
-            </span>
+          <div className="flex items-center">
+            <img
+              src={logoAsset.url}
+              alt={`${site.name} logo`}
+              className="h-12 w-auto object-contain"
+              width="48"
+              height="86"
+            />
+          </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
