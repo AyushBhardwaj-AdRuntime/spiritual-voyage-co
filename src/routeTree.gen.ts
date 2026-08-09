@@ -17,6 +17,7 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VisaAssistanceRouteImport } from './routes/visa-assistance'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
@@ -63,6 +64,11 @@ const RefundPolicyRoute = RefundPolicyRouteImport.update({
   path: '/refund-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/guides': typeof GuidesRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/visa-assistance': typeof VisaAssistanceRoute
   '/why-choose-us': typeof WhyChooseUsRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/guides': typeof GuidesRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/visa-assistance': typeof VisaAssistanceRoute
   '/why-choose-us': typeof WhyChooseUsRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/guides': typeof GuidesRoute
   '/privacy': typeof PrivacyRoute
   '/refund-policy': typeof RefundPolicyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/visa-assistance': typeof VisaAssistanceRoute
   '/why-choose-us': typeof WhyChooseUsRoute
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/privacy'
     | '/refund-policy'
+    | '/sitemap.xml'
     | '/terms'
     | '/visa-assistance'
     | '/why-choose-us'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/privacy'
     | '/refund-policy'
+    | '/sitemap.xml'
     | '/terms'
     | '/visa-assistance'
     | '/why-choose-us'
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/privacy'
     | '/refund-policy'
+    | '/sitemap.xml'
     | '/terms'
     | '/visa-assistance'
     | '/why-choose-us'
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   GuidesRoute: typeof GuidesRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   VisaAssistanceRoute: typeof VisaAssistanceRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
@@ -257,6 +270,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RefundPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -304,6 +324,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesRoute: GuidesRoute,
   PrivacyRoute: PrivacyRoute,
   RefundPolicyRoute: RefundPolicyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   VisaAssistanceRoute: VisaAssistanceRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,

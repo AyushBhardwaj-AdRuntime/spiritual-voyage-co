@@ -16,6 +16,8 @@ export type TourPackage = {
   shortDescription: string;
   story: string[];
   fromPrice: string;
+  /** Numeric base for the currency toggle (INR, per person, sharing). */
+  fromPriceInr: number;
   duration: string;
   durationNights: number;
   hotelProximity: string;
@@ -43,6 +45,7 @@ export const packages: TourPackage[] = [
       "The pace is unhurried. Mornings are yours. Evenings are yours. We stay close, quietly, for the questions that come up in between.",
     ],
     fromPrice: "₹92,000",
+    fromPriceInr: 92000,
     duration: "10 days",
     durationNights: 10,
     hotelProximity: "700m from Masjid al-Haram",
@@ -140,6 +143,7 @@ export const packages: TourPackage[] = [
       "The guidance is the same as our Essential journey — the same people, the same care — simply with more comfort held around it.",
     ],
     fromPrice: "₹1,45,000",
+    fromPriceInr: 145000,
     duration: "12 days",
     durationNights: 12,
     hotelProximity: "250m from Masjid al-Haram",
@@ -237,6 +241,7 @@ export const packages: TourPackage[] = [
       "Your guide stays with your family, not with a crowd. Someone always knows where everyone is — which is, for most parents, the real luxury.",
     ],
     fromPrice: "₹2,10,000",
+    fromPriceInr: 210000,
     duration: "14 days",
     durationNights: 14,
     hotelProximity: "150m from Masjid al-Haram",
