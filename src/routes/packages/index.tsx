@@ -125,3 +125,46 @@ function PackagesPage() {
     </>
   );
 }
+
+function PackageCard({ pkg, index }: { pkg: (typeof packages)[number]; index: number }) {
+  const price = usePrice(pkg.fromPriceInr);
+
+  return (
+    <article className="group flex h-full flex-col border border-border bg-card">
+      <div className="overflow-hidden">
+        <MediaPlaceholder
+          label={`${pkg.name} photo`}
+          src={photoAt(index)}
+          className="transition-transform duration-1000 ease-out group-hover:scale-105"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-8">
+        <p className="text-[0.6rem] tracking-[0.22em] text-gold uppercase">{pkg.type}</p>
+        <h2 className="mt-4 text-2xl">{pkg.name}</h2>
+        <p className="mt-1 text-sm text-muted-foreground italic">{pkg.tagline}</p>
+        <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{pkg.shortDescription}</p>
+        <dl className="mt-8 space-y-3 border-t border-border pt-6 text-sm">
+          <div className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">Duration</dt>
+            <dd className="text-right">{pkg.duration}</dd>
+          </div>
+          <div className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">Hotel</dt>
+            <dd className="text-right">{pkg.hotelProximity}</dd>
+          </div>
+          <div className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">Group</dt>
+            <dd className="text-right">{pkg.groupSize}</dd>
+          </div>
+        </dl>
+        <p className="mt-8 flex-1 text-sm">
+          From <span className="font-serif text-2xl">{price}</span>
+          <span className="text-muted-foreground"> per person</span>
+        </p>
+        <Link to="/packages/$slug" params={{ slug: pkg.slug }} className="btn-gold mt-8">
+          View details
+        </Link>
+      </div>
+    </article>
+  );
+}
